@@ -5,6 +5,7 @@ set -e
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 DATA_DIR="$ROOT_DIR/data"
 DATA_GOUV="https://www.data.gouv.fr/api/1/datasets/r"
+FIRMS_VIIRS="https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp"
 
 # Generic download function
 download() {
@@ -22,6 +23,20 @@ download() {
     wget -q --show-progress -O "$file.tmp" "$url"
     mv "$file.tmp" "$file"
 }
+
+#################### FIRMS ####################
+
+download "firms/viirs-snpp_2024_France.csv" "$FIRMS_VIIRS/2024/viirs-snpp_2024_France.csv"
+download "firms/viirs-snpp_2023_France.csv" "$FIRMS_VIIRS/2023/viirs-snpp_2023_France.csv"
+download "firms/viirs-snpp_2022_France.csv" "$FIRMS_VIIRS/2022/viirs-snpp_2022_France.csv"
+download "firms/viirs-snpp_2021_France.csv" "$FIRMS_VIIRS/2021/viirs-snpp_2021_France.csv"
+download "firms/viirs-snpp_2020_France.csv" "$FIRMS_VIIRS/2020/viirs-snpp_2020_France.csv"
+download "firms/viirs-snpp_2019_France.csv" "$FIRMS_VIIRS/2019/viirs-snpp_2019_France.csv"
+download "firms/viirs-snpp_2018_France.csv" "$FIRMS_VIIRS/2018/viirs-snpp_2018_France.csv"
+download "firms/viirs-snpp_2017_France.csv" "$FIRMS_VIIRS/2017/viirs-snpp_2017_France.csv"
+download "firms/viirs-snpp_2016_France.csv" "$FIRMS_VIIRS/2016/viirs-snpp_2016_France.csv"
+download "firms/viirs-snpp_2015_France.csv" "$FIRMS_VIIRS/2015/viirs-snpp_2015_France.csv"
+download "firms/viirs-snpp_2014_France.csv" "$FIRMS_VIIRS/2014/viirs-snpp_2014_France.csv"
 
 #################### SIS ####################
 
